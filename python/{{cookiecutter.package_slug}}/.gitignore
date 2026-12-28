@@ -1,11 +1,8 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
-*$py.class
 
-# Coverage & Testing
-.cache
-.cover
+# Logs
 .coverage
 .coverage.*
 coverage.xml
@@ -15,43 +12,20 @@ coverage.xml
 
 # Distribution & Packaging
 build/
-env/
-develop-eggs/
 dist/
-downloads/
-*.egg
-*.egg-info/
-.eggs/
-eggs/
-lib/
-lib64/
-node_modules/
-.packagecutter
-parts/
-Pipfile*
-.Python
-.python-version
-sdist/
-.tox/*
-tox_base_config
-var/
-wheels/
-
-# Documentation
-docs/_*
-docs/src/*
 /site
+*.egg-info/
+.env
+.tox/*
 
 # IDEs
 .idea/
 .vscode/
-*~
-
-# OS
+.worktrees/
 .DS_Store
 Thumbs.db
+*~
 
 # Virtual Environments
-ENV/
 .venv
 venv/

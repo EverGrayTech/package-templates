@@ -1,0 +1,23 @@
+description: >
+  Users can be registered and listed, and each Clerk ID can only be registered
+  once.
+
+steps:
+  - name: Register a user
+    request: POST /users
+    body: {name: Jordan Smith, email: jordan@example.com, clerk_id: user_jordan}
+    expect:
+      status: 201
+      body: {name: Jordan Smith, email: jordan@example.com, clerk_id: user_jordan}
+
+  - name: Duplicate Clerk IDs are rejected
+    request: POST /users
+    body: {name: Someone Else, email: someone@example.com, clerk_id: user_jordan}
+    expect: {status: 409}
+
+  - name: List users
+    request: GET /users
+    expect:
+      status: 200
+      # Jordan, plus the user the test service signs every request in as.
+      count: 2

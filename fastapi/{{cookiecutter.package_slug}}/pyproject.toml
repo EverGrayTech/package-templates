@@ -1,0 +1,101 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{cookiecutter.package_slug}}"
+version = "0.1.0"
+description = """{{cookiecutter.description}}"""
+readme = "README.md"
+requires-python = ">=3.14,<4"
+
+authors = [
+    { name = "{{cookiecutter.full_name}}"{% if cookiecutter.email %}, email = "{{cookiecutter.email}}"{% endif %} }
+]
+
+urls = { Homepage = "{{cookiecutter.package_url}}" }
+
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent"
+]
+
+dependencies = [
+    "alembic~=1.20",
+    "asyncpg~=0.32",
+    "clerk-backend-api~=7.2",
+    "fastapi~=0.165.0",
+    "pydantic~=2.12",
+    "requests~=2.34",
+    "sqlalchemy[asyncio]~=2.1",
+    "uvicorn~=0.54",
+]
+
+[project.scripts]
+{{cookiecutter.package_slug}}-database-migrate = "{{cookiecutter.package_slug}}.database.cli.migrate:_main"
+{{cookiecutter.package_slug}}-generate-revision = "{{cookiecutter.package_slug}}.database.cli.revision:_main"
+
+[project.optional-dependencies]
+dev = [
+    "cruft~=2.16",
+    "fastapi[standard]",
+    "mypy~=1.19",
+    "pre-commit~=4.5",
+    "psycopg[binary]",
+    "pytest~=9.0",
+    "pytest-cov~=7.0",
+    "pytest-mock~=3.15",
+    "pyyaml~=6.0",
+    "ruff~=0.15",
+    "sqlalchemy[asyncio]",
+]
+
+[tool.cruft]
+skip = [
+    ".git/",
+    "tests/",
+]
+
+[tool.coverage.run]
+# The service under test runs in a uvicorn subprocess, so measure child
+# processes and save data when the fixture stops them with SIGTERM.
+source = ["{{cookiecutter.package_slug}}"]
+parallel = true
+patch = ["subprocess"]
+sigterm = true
+# The pytest process doesn't import the package when only integration tests run.
+disable_warnings = ["module-not-imported"]
+
+[tool.fastapi]
+entrypoint = "src.{{cookiecutter.package_slug}}:app"
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+addopts = "--cov={{cookiecutter.package_slug}}"
+testpaths = ["tests"]
+
+[tool.ruff]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "PD"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.package-data]
+{{cookiecutter.package_slug}} = [
+    "_config/*.yaml",
+    "database/migrations/*/script.py.mako",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.vercel]
+entrypoint = "src.{{cookiecutter.package_slug}}:app"

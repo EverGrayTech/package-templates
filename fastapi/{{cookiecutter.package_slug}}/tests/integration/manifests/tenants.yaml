@@ -1,0 +1,21 @@
+description: >
+  Tenants can be created, and duplicate names are rejected with a clear error
+  instead of a server failure.
+
+steps:
+  - name: Create the first tenant
+    request: POST /tenants
+    body: {name: Tenant A}
+    expect: {status: 201}
+    save: {a: id}
+
+  - name: Create the second tenant
+    request: POST /tenants
+    body: {name: Tenant B}
+    expect: {status: 201}
+    save: {b: id}
+
+  - name: Duplicate tenant names are rejected, ignoring case
+    request: POST /tenants
+    body: {name: tenant a}
+    expect: {status: 409}
